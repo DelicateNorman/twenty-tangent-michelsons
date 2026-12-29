@@ -1,0 +1,5 @@
+polynomial degrees (13, 6, 6) (6, 2, 2)
+leaves and maximum depth 2610 20
+686 exact spinor comparisons passed
+Exact alternative tree 996 17
+Eight altered records rejected
