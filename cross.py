@@ -184,7 +184,7 @@ if __name__ == "__main__":
         P.append(p)
         C.append(q)
     print("686 exact spinor comparisons passed", flush=True)
-    exhaust(transform(np.array(P), nodes), transform(np.array(C), nodes))
+    exhaust(transform(np.array(P) + Q(1, 1000000), nodes), transform(np.array(C), nodes))
 
 
 def controls(record):

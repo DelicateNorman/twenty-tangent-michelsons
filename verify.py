@@ -171,4 +171,4 @@ if __name__ == "__main__":
     record = json.loads(Path(__file__).with_name("witness.json").read_text())
     f, c = polynomial(record)
     print("polynomial degrees", f.degrees(), c.degrees())
-    prove(f, c)
+    prove(f + Q(1, 1000000), c)

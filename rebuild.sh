@@ -8,7 +8,7 @@ cat >build/preamble.tex <<'TEX'
 \usepackage{amsmath,amssymb,newtxtext,newtxmath,microtype,graphicx,float,booktabs,longtable,array,xcolor,fancyhdr,titlesec}
 \definecolor{ink}{HTML}{173048}
 \definecolor{sea}{HTML}{006059}
-\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Twenty instruments are necessary for spherical timing},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={A fifth-moment obstruction for spherical timing},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
 \hypersetup{bookmarksdepth=1}
 \renewcommand{\familydefault}{\rmdefault}
 \renewcommand{\sfdefault}{cmss}
@@ -20,7 +20,7 @@ cat >build/preamble.tex <<'TEX'
 \titleformat{\subsubsection}{\color{sea}\large\bfseries}{}{0pt}{}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{sea}Spherical arrays \quad / \quad Timing response}
-\fancyhead[R]{\small\sffamily\color{ink}Zhang and Cui \quad / \quad 29 December 2026}
+\fancyhead[R]{\small\sffamily\color{ink}Zhang and Cui \quad / \quad Revision 2}
 \fancyfoot[R]{\sffamily\thepage}
 \newcommand{\tightlist}{\setlength{\itemsep}{0pt}}
 \renewcommand{\labelitemi}{$\bullet$}

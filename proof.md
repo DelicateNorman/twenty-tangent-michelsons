@@ -1,12 +1,15 @@
-# Twenty instruments are necessary for spherical timing
+# A fifth-moment obstruction for spherical timing
 
 Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST)
 
-**Theorem.** For [PC-91068](https://github.com/OpenRSI-Foundation/physics-commons/issues/9467) the unrestricted minimum number of tangent Michelsons satisfies
+**Theorem.** Suppose an array of $N$ tangent Michelsons satisfies [PC-91068](https://github.com/OpenRSI-Foundation/physics-commons/issues/9467). Define
 $$
-                            20\le N_{\min}\le24 .
+ M=\left\|N^{-1}\sum_i n_i^{\otimes5}\right\|^2
+   =N^{-2}\sum_{i,j}(n_i\cdot n_j)^5 .
 $$
-The new assertion is impossibility at 19, including repeated sites and arbitrary arm rolls. The minimum within this interval remains open.
+Then $M>0.01436$ at $N=17$, $M>0.00680$ at $N=18$ and $M>0.0000433$ at $N=19$. Thus a solution whose site list is a spherical 5-design needs at least 20 instruments. Sites may repeat and rolls are unrestricted.
+
+**Correction.** Our previous unconditional lower bound of 20 is withdrawn. A fifth moment remains in two averages. The revised proof quantifies how large it must be. The inequalities alone leave open whether these instrument counts can occur.
 
 ## Problem and inputs
 
@@ -18,13 +21,11 @@ $$
 $$
 for all $\tau\in\mathbb R$ and $v\in\mathbb R^3$, unit wave directions $k$, and real symmetric trace-free strains $H$ with $Hk=0$. The colon denotes the entrywise inner product.
 
-We use the 24-instrument construction in [our proposal, Sections 4–6](https://github.com/DelicateNorman/spherical-timing-array/blob/0f3b661fd36cae0b88e3a1648913459449b411e1/proof.tex) and the unrestricted lower bound of 19 in [Denis Titov, #11012](https://github.com/DTitovAI/physics-commons-research/blob/43ba8f8d9ce2371684499e9d3e50c5a40059d7cb/pc-91068/proof.md). Rotational restrictions were obtained by [Yue Ma, #12620](https://github.com/OpenRSI-Foundation/physics-commons/issues/12620) and [Titov, #13610](https://github.com/OpenRSI-Foundation/physics-commons/issues/13610). We impose no such restrictions.
-
-At 18 the complementary projection in Titov's argument has rank one. At 19 we retain the inner products of the two-dimensional complementary vectors. We use them in products with positive kernels that mix several angular orders in a single rotation representation. This yields a separating polynomial of degree at most 13 in the site inner product and six in each of two angle cosines. A finite certificate verifies its sign on the entire allowed region.
+We use the reduction of [our proposal](https://github.com/DelicateNorman/spherical-timing-array/blob/0f3b661fd36cae0b88e3a1648913459449b411e1/proof.tex) and the pair coordinates of [Denis Titov, #11012](https://github.com/DTitovAI/physics-commons-research/blob/43ba8f8d9ce2371684499e9d3e50c5a40059d7cb/pc-91068/proof.md). We do not assume the earlier exclusions of 17 or 18. The same polynomial covers all three counts by varying the diagonal of a complementary Gram matrix. We thank the reviewer for identifying the error and its implications for the earlier argument.
 
 \newpage
 
-# 1. A second system of unit vectors
+# 1. Complementary vectors
 
 We recall the moment and projection reductions in Sections 1–3 of the proposal and Section 1 of Titov's lower bound. Choose arm signs to give right-handed frames $R_i=(a_i,b_i,n_i)$. All entries of
 $$
@@ -38,16 +39,16 @@ $$
 $$
 The three blocks have dimensions 5, 5 and 7, using symmetric trace-free tensors of orders two and three. Each of $D/\sqrt2,E/\sqrt2,C$ has unit norm. By rotation averaging on these irreducible spaces the block covariances are scalar, cross terms of unequal orders vanish, and the $D,E$ cross term vanishes by its zero trace. All are covered by (1), so $\Phi^\top\Phi=N I_{17}$.
 
-Assume henceforth $N=19$. Let $K=\Phi\Phi^\top$ and
+In particular $N\ge17$. Assume $17\le N\le19$. Let $K=\Phi\Phi^\top$ and
 $$
-                  H_0=\frac{19 I_{19}-K}{2}.
+ H_0=(NI_N-K)/2,\qquad \delta=(N-17)/2 .
 $$
-Since $K/19$ is a projection with diagonal $17/19$, $H_0$ is the Gram matrix of unit vectors $u_i\in\mathbb R^2$. Thus
+Since $K/N$ is a projection and $K_{ii}=17$, $H_0$ is the Gram matrix of vectors $u_i\in\mathbb R^2$ with squared norms $\delta$, including the zero vectors at $N=17$. Write $h_{ij}=u_i\cdot u_j$. Thus
 $$
-             h_{ij}:=u_i\cdot u_j=-K_{ij}/2\quad(i\ne j),
-             \qquad |K_{ij}|\le2\quad(i\ne j).                       \tag{2}
+ h_{ij}=-K_{ij}/2,\quad |K_{ij}|\le 2\delta\le 2\quad(i\ne j).
+ \tag{2}
 $$
-Also $H_0\Phi=0$. We use the full Gram condition along with (2).
+Also $H_0\Phi=0$.
 
 \newpage
 
@@ -76,16 +77,17 @@ For the last line expand the placements to get $td+(D_i n_j)\cdot(D_j n_i)$. It 
 $$
  K(t,x,y)=(21t-4)ax+(21t+14)by,\qquad h=-K(t,x,y)/2.                \tag{3}
 $$
-The domain to be checked is the cube $[-1,1]^3$ subject to $c=4-K^2\ge0$. The diagonal has $K=17$, $h_{ii}=1$. **Only off the diagonal** may $h_{ij}$ be replaced by (3).
+The domain to be checked is the cube $[-1,1]^3$ subject to $c=4-K^2\ge0$. The diagonal has $K=17$, $h_{ii}=\delta$. **Only off the diagonal** may $h_{ij}$ be replaced by (3).
 
 Write $\langle\cdot\rangle$ for the average over all ordered pairs, including the diagonal. Define
 $$
  z=2abxy,\qquad r=a^2(2x^2-1),\qquad s=b^2(2y^2-1),\qquad L=a^2+b^2+z .
 $$
-Then the twelve columns used in the certificate and their full means are
+Then the twelve columns and their full means are
 $$
 \begin{aligned}
  G&=(t,t^2,t^3,t^4,z,tL,t^2 L,r,s,tr,ts,t^2(r+s+z)),\\
+ \langle G\rangle&=\mu+(M/16)(e_{10}+e_{11}),\\
  \mu&=(0,1/3,0,1/5,0,0,22/105,0,0,0,0,0).
 \end{aligned}                                                       \tag{4}
 $$
@@ -98,19 +100,27 @@ For clarity, the means follow from
 $$
  L=d^2+(p^2+q^2)/2,\quad r+s+z=d^2-(p^2+q^2)/2,\quad r-s=de+pq.
 $$
-With $i$ fixed, (1) gives rotation averages for $d^2,p^2$ times $1,t,t^2$. In the double sum $q^2$ is treated by exchange. Products $de,pq$ involve one $D_j$ and one $E_j$, so their means with $1,t$ follow as well. Under rotation averaging the Euler angles $\alpha,\gamma$ are independent uniform, with $t$ uniform on $[-1,1]$. Thus $r,s,z$ have zero conditional means. For the empirical mean of $z$ subtract $(1+6t^2+t^4)/8$ from $L$. This proves (4) including the separated $tr,ts$ entries.
+With $i$ fixed, (1) gives rotation averages for $d^2,p^2$ times $1,t,t^2$. In the double sum $q^2$ is treated by exchange. Products $de,pq$ involve one $D_j$ and one $E_j$, so their means with $1,t$ follow as well. Under rotation averaging the Euler angles $\alpha,\gamma$ are independent uniform, with $t$ uniform on $[-1,1]$. Thus $r,s,z$ have zero conditional means. This gives $\langle z\rangle=0$ by subtracting the site polynomial $(1+6t^2+t^4)/8$ from $L$. Hence $\langle r+s\rangle=\langle r-s\rangle=0$. But $\langle tL\rangle=0$ gives
+$$
+ \langle tz\rangle=-M/8,\quad
+ \langle t(r+s)\rangle=M/8,\quad
+ \langle t(r-s)\rangle=0 .
+$$
+Thus $\langle tr\rangle=\langle ts\rangle=M/16$ as in (4), where $e_j$ is the $j$th coordinate vector. All lower site moments are uniform through degree four, so $M=0$ is equivalent to the sites forming a spherical 5-design.
 
-Use the following centered off-diagonal polynomials:
+Keep the reference polynomial at size 19 for all three counts. Use
 $$
        \widetilde G=G+\frac{G(1,1,1)-19\mu}{18}.
 $$
-Each has zero average on the $19\cdot18$ ordered pairs of different instruments. Three more such polynomials are
+Write $\langle\cdot\rangle_*$ for the average over ordered pairs of different instruments. For any pair function $J$ with constant diagonal $J_d$,
 $$
- r-s+1/18,\qquad h(ax-by)+1/18,\qquad h(ax+by)+1/18 .                  \tag{5}
+ (N-1)\langle J\rangle_*=N\langle J\rangle-J_d .
 $$
-Indeed $r-s$ has zero full mean and diagonal value one. The last two entries follow from $H_0\Phi=0$ by taking the inner products with the $E$ and $D$ blocks. In both cases the full sum using $h_{ij}$ is zero and the diagonal value before centering is one.
-
-In particular multiplying the scalar $h$ by suitable kernels gives additional exact constraints. We next give a family of inequalities from the same Gram matrix.
+Three additional functions have zero full mean,
+$$
+ r-s,\qquad h(ax-by),\qquad h(ax+by) . \tag{5}
+$$
+The last two follow from $H_0\Phi=0$ by contracting with the $E$ and $D$ blocks. Their diagonals are $\delta$, whereas the first function has diagonal one. Each will enter the polynomial with $1/18$ added.
 
 \newpage
 
@@ -146,11 +156,11 @@ has diagonal value $\|W\|^2$. The full sum of $h_{ij}^k P$ is nonnegative. It is
 $$
                 \sum_i u_i^{\otimes k}\otimes\mathcal R_l(R_i)W ,
 $$
-with exponent zero denoting scalar one. Consequently
+with exponent zero denoting scalar one. We use the polynomial term
 $$
                 h^k P+\|W\|^2/18                                    \tag{6}
 $$
-has nonnegative off-diagonal average. The product with $h$ uses the same complementary vectors for all instruments at once.
+whose off-diagonal average, multiplied by $N-1$, is at least $((N-1)/18-\delta^k)\|W\|^2$. Set $\delta^0=1$ even at $N=17$.
 
 \newpage
 
@@ -189,11 +199,11 @@ Use the attached [witness.json](witness.json) with common scale $Q=10^{11}$. For
 * For each **fixed** row $(k,l,m,\eta,w)$ add $(w/Q)(h^k U_{mm}+1/18)$. The three allowed index tuples $(0,4,4,-1)$, $(1,2,2,-1)$ and $(1,2,2,1)$ correspond exactly to (5).
 * Each of the 28 **positive** rows $(k,l,\eta,\mathbf v)$ adds (6) with $b_m=v_m/Q$ in the increasing order of $\mathcal I$. All these contributions are added with coefficient one. Negative entries within $\mathbf v$ are allowed because the entire quadratic form comes from one squared norm.
 
-By construction the off-diagonal average of $F$ is nonnegative for any solution at 19. The certificate below proves
+The certificate below proves the strict inequality with $\varepsilon=10^{-6}$,
 $$
- F(t,x,y)<0\quad\text{if}\quad -1\le t,x,y\le1,\qquad 4-K(t,x,y)^2\ge0.    \tag{8}
+ F(t,x,y)<-\varepsilon\quad\text{if}\quad -1\le t,x,y\le1,\qquad 4-K(t,x,y)^2\ge0.    \tag{8}
 $$
-This is the contradiction. In particular there is no restriction to separate sites or to a generic chart.
+The bound includes coincident sites and endpoint charts.
 
 The dimensions needed for the sign test are small. For (7) the degree in $t$ is at most $l$, and each cosine polynomial has degree at most five. Multiplication by $h$ adds at most three in $t$ and one in either cosine. Thus $(13,6,6)$ bounds the degrees of $F$ by variable. The constraint polynomial $c$ has degrees at most $(6,2,2)$.
 
@@ -201,9 +211,45 @@ The numerical search imposed sampled constraints and added positive kernels usin
 
 \newpage
 
-# 5. Checking all rotations
+# 5. The fifth moment
 
-Run [verify.py](verify.py) with the instructions in the accompanying README. It forms $F,c$ over the rationals and checks (8) using the common tensor Bernstein degrees $(13,6,6)$. First map the unit cube to $[-1,1]^3$ by $u\mapsto2u-1$ in each variable. In univariate degree $d$ a power $u^j$ contributes $\binom ij/\binom dj$ at Bernstein index $i$. This follows from the binomial theorem. Apply that conversion along all three axes.
+Write $w$ for the twelve scaled base weights. Put
+$$
+ A=w\cdot(G(1,1,1)-\mu),\qquad b_*=-\frac{w_{10}+w_{11}}{16}.
+$$
+Let $C_k$ be the sum of the signed scaled fixed weights of index $k$ and of all squared norms $\|W\|^2$ in positive rows with this index. The fixed weights can be signed because (5) gives equalities for their full means. In particular the negative fixed coefficient of $h(ax+by)$ is included in $C_1$.
+
+By (4) the base contribution to $(N-1)\langle F\rangle_*$ is
+$$
+ -N b_* M+\frac{N-19}{18}A .
+$$
+Equations (5) and (6) add at least
+$$
+ \left(\frac{N-1}{18}-1\right)C_0+
+ \left(\frac{N-1}{18}-\delta\right)C_1
+ =\frac{N-19}{18}(C_0-8C_1).
+$$
+In particular the coefficient of $C_1$ includes the size dependence of the offset as well as the diagonal. Summing the integers in the witness gives
+$$
+ \begin{aligned}
+ b_*&=3498673263/160000000000,\\
+ A&=-110496785431/500000000000,\\
+ C_0&=1668764242351159258108/10^{22},\\
+ C_1&=-7743529635595254506/10^{22},\\
+ D_*&=A+C_0-8C_1=-479223229184078705844/10^{22}.
+ \end{aligned}
+$$
+Combining this lower bound with (8) yields
+$$
+ M>\frac{(N-1)\varepsilon-(19-N)D_*/18}{N b_*}. \tag{9}
+$$
+The stated decimal bounds are rounded down. The attached [means.py](means.py) checks the constants and the changes of diagonal using rational arithmetic.
+
+\newpage
+
+# 6. Checking all rotations
+
+Run [verify.py](verify.py) with the instructions in the accompanying README. It forms $F+\varepsilon,c$ over the rationals and checks (8) using the common tensor Bernstein degrees $(13,6,6)$. First map the unit cube to $[-1,1]^3$ by $u\mapsto2u-1$ in each variable. In univariate degree $d$ a power $u^j$ contributes $\binom ij/\binom dj$ at Bernstein index $i$. This follows from the binomial theorem. Apply that conversion along all three axes.
 
 ## Upper bounds by integers
 
@@ -215,11 +261,11 @@ $$
 $$
 If $-p_j>Lc_j$ for every $c_j>0$, choose $\lambda>L$ sufficiently close to $L$. Then $p_i+\lambda c_i<0$ for every index. The Bernstein partition of unity implies the same strict sign for the rescaled polynomial combination, proving (8) on that box. If the test fails subdivide. Failure at the depth limit is an error.
 
-This gives 2,610 terminal boxes with maximum depth 20. Together with the earlier exclusion through 18 and the existing example at 24 it proves the theorem. This certificate is specific to 19, and gives no exclusion at 20.
+This gives 2,826 terminal boxes with maximum depth 20. The proof uses (8) only for the three counts in (2).
 
 \newpage
 
-# 6. A second calculation
+# 7. A second calculation
 
 The supplementary [cross.py](cross.py) evaluates the rotation coefficients without the ordered-index formula (7). It then reconstructs the entire polynomial in Bernstein coordinates and checks its sign with a separate tree, without rounding.
 
@@ -235,10 +281,27 @@ This computation uses no ordering of the two weights and no Jacobi or Chebyshev 
 
 Choose the fourteen arguments $b=i/3$ for $0\le i\le13$, and use the same half-angle tangent rule with seven values for each of $X,Y$. The cosines and sines are rational and the cosines distinct on each axis. All $14\cdot7\cdot7=686$ values agree exactly with the polynomial of Section 4. The test uses the polynomial (3) throughout, including outside the physical off-diagonal region.
 
-Inverting the three Bernstein evaluation matrices over the rationals gives the two coefficient arrays. After clearing denominators use direct binomial sums for midpoint subdivision. For example, on the left child a line of coefficients $a_j$ in degree $d$ becomes
+After adding $\varepsilon$ to each sampled value of $F$, inverting the three Bernstein evaluation matrices over the rationals gives the two coefficient arrays. After clearing denominators use direct binomial sums for midpoint subdivision. For example, on the left child a line of coefficients $a_j$ in degree $d$ becomes
 $$
           2^{d-i}\sum_{j=0}^i\binom ij a_j,\qquad 0\le i\le d,
 $$
-with a harmless common scaling by $2^d$. Reversing the line and the outputs gives the right child. Cycling through $y,t,x,t$ gives 996 terminal boxes at maximum depth 17. All are separated. Eight further tests check rejection of malformed or insufficient certificates.
+with a harmless common scaling by $2^d$. Reversing the line and the outputs gives the right child. Cycling through $y,t,x,t$ gives 1,112 terminal boxes at maximum depth 19. All are separated. Eight further tests check rejection of malformed or insufficient certificates.
 
-The numerical design search at larger sizes is inconclusive. Neither certificate treats an unknown instrument count as a continuous parameter.
+
+\newpage
+
+# 8. Comparison and scope
+
+A useful upper bound for a spherical 4-design follows from a one-variable inequality. Let $q(t)=(5t^2+2t-1)/6$. Expanding the square using the first four moments gives
+$$
+ M=\frac4{75}-\frac{36}{25}\langle(1-t)q(t)^2\rangle\le\frac4{75}.
+$$
+In particular the lower bounds (9) are consistent with this upper bound.
+
+For 19 equally weighted sites one can tighten this comparison without using any frames. For fixed $i$ the sum of $q(t_{ij})^2$ over $j\ne i$ equals $19/9-1=10/9$, since the uniform average of $q^2$ is $1/9$. Write $s=q^2\le1$. For $t\le3/5$, $(1-t)s\ge2s/5$. For $t\ge3/5$,
+$$
+ (1-t)s\ge(1-s)/20 .
+$$
+Indeed $(21-20t)s$ equals one at both endpoints and its derivative is $q(t)(-250t^2+150t+52)/3$, changing sign once from positive to negative. If at most one off-diagonal $t$ in a row exceeds $3/5$, the other entries have total $s$ at least $1/9$. If at least two exceed it, those entries have total $1-s$ at least $2-10/9$. Either way the row sum of $(1-t)s$ is at least $2/45$, so $M\le4/75-8/(125\cdot19)$.
+
+There is also a restriction on antipodal pairing. Delete as many opposite pairs of sites as possible, counting multiplicities, and write $m$ for the number remaining. All odd tensor sums are unchanged. The sums of first and third powers of inner products over the remaining pairs are therefore zero. Since $16t^5-20t^3+5t=\cos(5\arccos t)\le1$, we obtain $16N^2 M\le m^2$. Thus at 17 at least nine sites must remain and at 18 at least six must remain. This argument uses site positions alone and puts no condition on the rolls of instruments in a deleted pair.

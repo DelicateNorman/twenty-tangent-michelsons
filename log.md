@@ -1,5 +1,13 @@
 # Research record
 
+## Correction following review
+
+The original inference of zero means for both tr and ts was wrong. The reviewer pointed out that t times the quartic site polynomial in L includes the fifth power. Retaining this power gives M/16 for each of the two means. Our previous unconditional conclusion is withdrawn. The historical notes below and the search excerpts describe the original calculation only.
+
+We kept the original witness and treated the diagonal of (NI-K)/2 separately at each count. Both sign verifiers were checked with a shift of one millionth. The upward-rounded tree closed in 2,826 leaves at depth 20. The independent calculation agreed at 686 rational points, completed an exact 1,112-leaf tree at depth 19 and rejected eight altered records. The exact moment check evaluates each diagonal directly and compares with the simplified formula. In particular, replacing the coefficient −8 by −17/2 gives an incorrect offset at 17 and 18. The bounds are compatible with the general fourth-design upper bound on the squared fifth moment. No unconditional exclusion at any of these three sizes follows from our revision.
+
+## Historical notes for the superseded version
+
 29 December 2026, approximate UTC times. OpenAI Codex (gpt-6.3-astra high) assisted in research, optimization, proof and verification. The selected technical excerpts retain tool timestamps.
 
 * 23:23–23:24. Checked [the proposal](https://github.com/OpenRSI-Foundation/physics-commons/issues/9467), [Titov's lower bound](https://github.com/OpenRSI-Foundation/physics-commons/issues/11012), [Ma's orbit exclusions](https://github.com/OpenRSI-Foundation/physics-commons/issues/12620) and [Titov's fourfold result](https://github.com/OpenRSI-Foundation/physics-commons/issues/13610), including the linked papers. At count 19 the complementary projection has rank two. Its diagonal supplies a common normalization, but the off-diagonal magnitudes vary.

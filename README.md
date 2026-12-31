@@ -1,22 +1,19 @@
-# Twenty instruments are necessary for spherical timing
+# A fifth-moment obstruction for spherical timing
 
-Partial solution for [PC-91068](https://github.com/OpenRSI-Foundation/physics-commons/issues/9467), by Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST), equal solver contributions of 50% each.
+Partial result for [PC-91068](https://github.com/OpenRSI-Foundation/physics-commons/issues/9467) by Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST), equal solver contributions of 50% each.
 
-The [paper](proof.pdf) and [text source](proof.md) exclude every 19-instrument array, allowing arbitrary rolls and repeated sites. Together with earlier results this leaves the unrestricted minimum between 20 and 24.
+The [revised paper](proof.md) proves lower bounds on the squared norm of the empirical fifth site moment at 17, 18 and 19 instruments. In particular a spherical 5-design of sites requires at least 20 instruments. The previous unrestricted claim is withdrawn. We do not rely on any previous exclusions of 17 or 18.
 
 ## Reproduction
 
-We used Python 3.12.3 with NumPy 2.6.0 and python-flint 0.9.0. From the directory containing the files run
+We used Python 3.12.3, NumPy 2.6.0 and python-flint 0.9.0. Run these commands from the directory containing the files.
 
-```sh
+~~~sh
 python3 -B verify.py
 python3 -B cross.py
-```
+python3 -B means.py
+~~~
 
-The first script reads [witness.json](witness.json), constructs the polynomial pair and checks the whole feasible part of the three-dimensional cube. The second independently constructs rotation entries on a full tensor interpolation grid. It compares them with the primary polynomial, separately rebuilds the Bernstein coefficients from these values and verifies a second subdivision without rounding. Eight controls exercise rejection of altered records. Compare the complete [expected output](check_output.txt).
+The first script forms the polynomial pair from [witness.json](witness.json) and verifies a strict margin of one millionth on the whole feasible cube by subdivision with upward rounding. The second script independently checks 686 polynomial values, reconstructs the coefficients and verifies the same margin using exact subdivision in another coordinate order. Eight controls check rejection of invalid or insufficient witnesses. The third script recomputes the moment inequalities for each instrument count, including the signed weights on equality constraints and the change in diagonal. Compare [expected output](check_output.txt).
 
-The solver search and floating-point optimization are unnecessary for verification. The certificate is an obstruction at count 19. It is not a general acceptance checker for proposed arrays.
-
-See the [research record](log.md) and [timestamped technical excerpts](actions.jsonl) for development and testing. The drafts in those excerpts are superseded by the final paper and scripts.
-
-Run `sh rebuild.sh` with Pandoc, TeX Live including newtx, latexmk and Poppler to rebuild proof.pdf and create build/.
+The [research record](log.md) describes the revision. The [historical search excerpts](actions.jsonl) refer to the initial investigation and include superseded statements. The three verification scripts and the witness are sufficient to reproduce the calculations.
